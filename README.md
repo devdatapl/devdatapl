@@ -39,6 +39,7 @@ flowchart LR
 | [netguard](https://github.com/devdatapl/netguard) | Network intrusion detection engine in C++20: hand-written packet decoders, Snort-compatible rules with Aho-Corasick prefilter, flow tracking, EVE JSON alerts; sanitizers and libFuzzer in CI |
 | [alert-triage-agent](https://github.com/devdatapl/alert-triage-agent) | LLM agent for tier-2 triage of IDS alerts (e.g. from netguard): read-only tools, schema-validated verdicts, prompt-injection guardrails, labelled eval set vs. rule baseline |
 | [secure-gitops-platform](https://github.com/devdatapl/secure-gitops-platform) | Kubernetes platform end to end: Argo CD, supply-chain security (SBOM, keyless signing, admission checks), SLO alerting, Azure without static secrets |
+| [preview-operator](https://github.com/devdatapl/preview-operator) | Kubernetes operator in Go: one isolated preview environment per pull request (namespace, quota, network policy, hardened workload, ingress) with TTL cleanup |
 
 #### Projects: DevOps and platform
 
