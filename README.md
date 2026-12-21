@@ -5,20 +5,22 @@
 
 | Area | Tools |
 |------|-------|
-| Languages | Python, TypeScript, SQL, Bash |
+| Languages | Python, TypeScript, C++20, SQL, Bash |
 | Backend | FastAPI, NestJS, Express, REST, OpenAPI |
 | Frontend | React, Next.js, Tailwind CSS, TanStack Query |
 | AI / LLM | OpenAI API, RAG, LlamaIndex, embeddings, structured outputs, LLM evaluation |
-| Data | PostgreSQL, pgvector, Drizzle, SQLAlchemy, Alembic, data modelling |
-| DevOps | Docker, GitHub Actions, Kubernetes, Terraform, AWS, Azure |
+| Data | PostgreSQL, pgvector, DuckDB, dbt, Dagster, Parquet, SQLAlchemy, Drizzle, data modelling |
+| DevOps | Docker, GitHub Actions, Kubernetes, Argo CD, Helm, Terraform, Ansible, AWS, Azure |
+| Observability & security | OpenTelemetry, Prometheus, Grafana, Trivy, cosign, Kyverno, OIDC workload identity |
+| Systems | C++20, CMake, sanitizers (ASan/UBSan), libFuzzer, network protocols |
 
 #### Projects: AI and full-stack
 
 | Repository | What it shows |
 |------------|---------------|
-| [docintel](https://github.com/golvoaz/docintel) | RAG platform for enterprise documents: upload PDF/DOCX/TXT, chunking, embeddings in PostgreSQL + pgvector, chat with cited sources, RBAC. FastAPI · Next.js · Claude/OpenAI |
-| [orbit](https://github.com/golvoaz/orbit) | Multi-tenant project management: organizations, teams, projects, tasks, permission-based RBAC, transactional audit log, admin dashboard. NestJS · Drizzle · PostgreSQL · Next.js |
-| [pr-sentinel](https://github.com/golvoaz/pr-sentinel) | AI code review GitHub App: signed webhooks, security rules, LLM review with validated inline comments, check runs, evaluation set in CI. TypeScript |
+| [docintel](https://github.com/devdatapl/docintel) | RAG platform for enterprise documents: upload PDF/DOCX/TXT, chunking, embeddings in PostgreSQL + pgvector, chat with cited sources, RBAC. FastAPI · Next.js · LLM APIs |
+| [orbit](https://github.com/devdatapl/orbit) | Multi-tenant project management: organizations, teams, projects, tasks, permission-based RBAC, transactional audit log, admin dashboard. NestJS · Drizzle · PostgreSQL · Next.js |
+| [pr-sentinel](https://github.com/devdatapl/pr-sentinel) | AI code review GitHub App: signed webhooks, security rules, LLM review with validated inline comments, check runs, evaluation set in CI. TypeScript |
 
 ```mermaid
 flowchart LR
@@ -29,6 +31,15 @@ flowchart LR
 ```
 
 
+#### Projects: data, security and systems
+
+| Repository | What it shows |
+|------------|---------------|
+| [energy-data-lakehouse](https://github.com/devdatapl/energy-data-lakehouse) | Batch data platform on open German electricity-market data (SMARD): Parquet ingestion, dbt + DuckDB transformations and tests, Dagster orchestration, backtested day-ahead price model, Streamlit dashboard |
+| [netguard](https://github.com/devdatapl/netguard) | Network intrusion detection engine in C++20: hand-written packet decoders, Snort-compatible rules with Aho-Corasick prefilter, flow tracking, EVE JSON alerts; sanitizers and libFuzzer in CI |
+| [alert-triage-agent](https://github.com/devdatapl/alert-triage-agent) | LLM agent for tier-2 triage of IDS alerts (e.g. from netguard): read-only tools, schema-validated verdicts, prompt-injection guardrails, labelled eval set vs. rule baseline |
+| [secure-gitops-platform](https://github.com/devdatapl/secure-gitops-platform) | Kubernetes platform end to end: Argo CD, supply-chain security (SBOM, keyless signing, admission checks), SLO alerting, Azure without static secrets |
+
 #### Projects: DevOps and platform
 
 One connected platform in seven repositories: a service is built and signed in CI, deployed by
@@ -37,13 +48,13 @@ and runs without long-lived secrets.
 
 | Repository | What it shows |
 |------------|---------------|
-| [cloud-native-service-cicd](https://github.com/golvoaz/cloud-native-service-cicd) | CI/CD with tests, Trivy, SBOM, keyless cosign signing, SLSA provenance |
-| [azure-terraform-platform](https://github.com/golvoaz/azure-terraform-platform) | AKS, ACR, Key Vault in Terraform; OIDC pipeline, guardrails with `terraform test` |
-| [gitops-kubernetes-platform](https://github.com/golvoaz/gitops-kubernetes-platform) | Argo CD, Helm, Gateway API, Kyverno policies, signature verification, promotion by PR |
-| [observability-otel-stack](https://github.com/golvoaz/observability-otel-stack) | OpenTelemetry Collector, SLO burn-rate alerts with unit tests, runbook, Datadog overlay |
-| [ansible-linux-provisioning](https://github.com/golvoaz/ansible-linux-provisioning) | Hardened Linux baseline and k3s, Molecule idempotence tests |
-| [llmops-inference-gateway](https://github.com/golvoaz/llmops-inference-gateway) | LLM gateway: quotas, fallback, token/cost metrics, golden-set evaluation in CI |
-| [workload-identity-zero-secrets](https://github.com/golvoaz/workload-identity-zero-secrets) | GitHub OIDC and AKS workload identity, machine identity inventory |
+| [cloud-native-service-cicd](https://github.com/devdatapl/cloud-native-service-cicd) | CI/CD with tests, Trivy, SBOM, keyless cosign signing, SLSA provenance |
+| [azure-terraform-platform](https://github.com/devdatapl/azure-terraform-platform) | AKS, ACR, Key Vault in Terraform; OIDC pipeline, guardrails with `terraform test` |
+| [gitops-kubernetes-platform](https://github.com/devdatapl/gitops-kubernetes-platform) | Argo CD, Helm, Gateway API, Kyverno policies, signature verification, promotion by PR |
+| [observability-otel-stack](https://github.com/devdatapl/observability-otel-stack) | OpenTelemetry Collector, SLO burn-rate alerts with unit tests, runbook, Datadog overlay |
+| [ansible-linux-provisioning](https://github.com/devdatapl/ansible-linux-provisioning) | Hardened Linux baseline and k3s, Molecule idempotence tests |
+| [llmops-inference-gateway](https://github.com/devdatapl/llmops-inference-gateway) | LLM gateway: quotas, fallback, token/cost metrics, golden-set evaluation in CI |
+| [workload-identity-zero-secrets](https://github.com/devdatapl/workload-identity-zero-secrets) | GitHub OIDC and AKS workload identity, machine identity inventory |
 
 ```mermaid
 flowchart LR
