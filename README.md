@@ -5,7 +5,7 @@
 
 | Area | Tools |
 |------|-------|
-| Languages | Python, TypeScript, C++20, SQL, Bash |
+| Languages | Python, TypeScript, C++, SQL, Bash |
 | Backend | FastAPI, NestJS, Express, REST, OpenAPI |
 | Frontend | React, Next.js, Tailwind CSS, TanStack Query |
 | AI / LLM | OpenAI API, RAG, LlamaIndex, embeddings, structured outputs, LLM evaluation |
