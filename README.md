@@ -40,6 +40,9 @@ flowchart LR
 | [alert-triage-agent](https://github.com/devdatapl/alert-triage-agent) | LLM agent for tier-2 triage of IDS alerts (e.g. from netguard): read-only tools, schema-validated verdicts, prompt-injection guardrails, labelled eval set vs. rule baseline |
 | [secure-gitops-platform](https://github.com/devdatapl/secure-gitops-platform) | Kubernetes platform end to end: Argo CD, supply-chain security (SBOM, keyless signing, admission checks), SLO alerting, Azure without static secrets |
 | [preview-operator](https://github.com/devdatapl/preview-operator) | Kubernetes operator in Go: one isolated preview environment per pull request (namespace, quota, network policy, hardened workload, ingress) with TTL cleanup |
+| [leakscan](https://github.com/devdatapl/leakscan) | Secret scanner in Rust for working trees, git history and staged changes; never prints secrets; JSON and SARIF for GitHub code scanning |
+| [detection-as-code](https://github.com/devdatapl/detection-as-code) | Sigma detection rules with labelled tests and MITRE ATT&CK mapping, Go detection engine, Sigma-to-SQL compiler verified by differential testing |
+| [aws-landing-zone](https://github.com/devdatapl/aws-landing-zone) | Multi-account AWS landing zone in Terraform: Organizations, SCP guardrails, immutable log archive, CloudTrail, GuardDuty, Security Hub |
 
 #### Projects: DevOps and platform
 
