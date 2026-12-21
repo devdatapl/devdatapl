@@ -35,6 +35,7 @@ flowchart LR
 
 | Repository | What it shows |
 |------------|---------------|
+| [experiment-platform](https://github.com/devdatapl/experiment-platform) | A/B testing service in Java 21: deterministic assignment, CUPED, sample ratio mismatch checks and sequential testing, validated by simulating thousands of experiments; Kubernetes and Prometheus ready |
 | [energy-data-lakehouse](https://github.com/devdatapl/energy-data-lakehouse) | Batch data platform on open German electricity-market data (SMARD): Parquet ingestion, dbt + DuckDB transformations and tests, Dagster orchestration, backtested day-ahead price model, Streamlit dashboard |
 | [netguard](https://github.com/devdatapl/netguard) | Network intrusion detection engine in C++20: hand-written packet decoders, Snort-compatible rules with Aho-Corasick prefilter, flow tracking, EVE JSON alerts; sanitizers and libFuzzer in CI |
 | [alert-triage-agent](https://github.com/devdatapl/alert-triage-agent) | LLM agent for tier-2 triage of IDS alerts (e.g. from netguard): read-only tools, schema-validated verdicts, prompt-injection guardrails, labelled eval set vs. rule baseline |
