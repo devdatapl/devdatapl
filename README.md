@@ -1,4 +1,4 @@
-### Software Engineer · AI & Full-Stack · Data Engineering · DevOps
+### Software Engineer · Data Engineering · DevOps · Data Platform
 
 I build production-minded software end to end: from the database schema and the API to the
 UI, the CI pipeline and the container it runs in. Current focus: LLM applications that a team
