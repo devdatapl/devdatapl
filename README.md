@@ -8,7 +8,7 @@
 | Languages | Python, TypeScript, SQL, Bash |
 | Backend | FastAPI, NestJS, Express, REST, OpenAPI |
 | Frontend | React, Next.js, Tailwind CSS, TanStack Query |
-| AI / LLM | Claude API, OpenAI API, RAG, LlamaIndex, embeddings, structured outputs, LLM evaluation |
+| AI / LLM | OpenAI API, RAG, LlamaIndex, embeddings, structured outputs, LLM evaluation |
 | Data | PostgreSQL, pgvector, Drizzle, SQLAlchemy, Alembic, data modelling |
 | DevOps | Docker, GitHub Actions, Kubernetes, Terraform, AWS, Azure |
 
