@@ -1,16 +1,5 @@
 ### Software Engineer · Data Engineering · DevOps · Data Platform
 
-I build production-minded software end to end: from the database schema and the API to the
-UI, the CI pipeline and the container it runs in. Current focus: LLM applications that a team
-can trust, with retrieval over company data, validated model output and measurable quality.
-
-**How I work**
-
-- Database → API → UI → tests → CI → container, delivered as one change
-- Architecture decisions written down with alternatives and trade-offs (ADRs in every repo)
-- AI-assisted development with Claude Code: plan, split into tasks, review every generated line,
-  let tests and CI catch what review misses
-- Security by default: tenant isolation, least privilege, secrets never in code
 
 **Stack**
 
