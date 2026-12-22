@@ -9,7 +9,6 @@ inside an <img> cannot load web fonts.
     python scripts/network_map.py --offline  # draw every station as unknown
 """
 
-import datetime as dt
 import json
 import os
 import pathlib
@@ -161,11 +160,11 @@ def station(name, status, t, colour) -> str:
     return mark + text(name, x + dx, y + dy, 16.5, t["ink"])
 
 
-def draw(theme: str, statuses: dict[str, str], today: dt.date) -> str:
+def draw(theme: str, statuses: dict[str, str]) -> str:
     t = THEMES[theme]
     passed = sum(s == "passed" for s in statuses.values())
     total = len(STATIONS)
-    summary = f"{passed} of {total} builds passing on {today.day} {today:%B %Y}"
+    summary = f"{passed} of {total} builds passing"
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img">',
         f"<title>Map of {total} repositories on four lines: data, AI and full-stack, "
@@ -210,7 +209,7 @@ def main() -> None:
     if not offline and "unknown" in statuses.values():
         sys.exit("Some builds could not be read, keeping the previous map.")
     for theme in THEMES:
-        (ROOT / f"assets/network-{theme}.svg").write_text(draw(theme, statuses, dt.date.today()))
+        (ROOT / f"assets/network-{theme}.svg").write_text(draw(theme, statuses))
 
 
 if __name__ == "__main__":

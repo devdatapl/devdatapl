@@ -1,4 +1,3 @@
-import datetime as dt
 import pathlib
 import xml.etree.ElementTree as ET
 
@@ -33,6 +32,6 @@ def test_every_station_is_linked_in_the_readme():
 def test_map_is_valid_svg_and_reports_failures():
     statuses = dict.fromkeys(m.STATIONS, "passed") | {"orbit": "failed"}
     for theme in m.THEMES:
-        svg = m.draw(theme, statuses, dt.date(2026, 12, 22))
+        svg = m.draw(theme, statuses)
         ET.fromstring(svg)
-        assert "18 of 19 builds passing on 22 December 2026" in svg
+        assert "18 of 19 builds passing" in svg
