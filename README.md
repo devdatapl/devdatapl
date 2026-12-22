@@ -1,10 +1,10 @@
-### Software Engineer · Data Engineering · DevOps · Data Platform
+### Software Engineer · Cyber Security Engineer · Data Engineering · DevOps · Data Platform
 
-I build data pipelines, AI applications and the platforms they run on.
+I build and secure data pipelines, AI applications and the platforms they run on.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/network-dark.svg">
-  <img src="assets/network-light.svg" width="100%" alt="Transit map of 19 repositories on four lines: data, AI and full-stack, security, and platform. The same repositories are listed below.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/network-dark.svg?v=2">
+  <img src="assets/network-light.svg?v=2" width="100%" alt="Transit map of 19 repositories on four lines: data, AI and full-stack, security, and platform. The same repositories are listed below.">
 </picture>
 
 GitHub Actions redraws this map every Monday from the real build results. [See how](scripts/network_map.py)
