@@ -1,73 +1,89 @@
 ### Software Engineer · Data Engineering · DevOps · Data Platform
 
+I build data pipelines, AI applications and the platforms they run on.
 
-**Stack**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/network-dark.svg">
+  <img src="assets/network-light.svg" width="100%" alt="Transit map of 19 repositories on four lines: data, AI and full-stack, security, and platform. The same repositories are listed below.">
+</picture>
 
-| Area | Tools |
-|------|-------|
+GitHub Actions redraws this map every Monday from the real build results. [See how](scripts/network_map.py)
+
+## Start with these four
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/docintel"><img src="assets/docintel.jpg" alt="Chat answer with numbered sources next to the cited passage"></a>
+<b><a href="https://github.com/devdatapl/docintel">docintel</a></b><br>
+Ask questions about company documents and check every answer against its source.<br>
+<sub>Python, FastAPI, pgvector, Next.js</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/orbit"><img src="assets/orbit.jpg" alt="Project board with tasks in four columns"></a>
+<b><a href="https://github.com/devdatapl/orbit">orbit</a></b><br>
+Project management for many organizations at once, with strict tenant separation and a full audit log.<br>
+<sub>TypeScript, NestJS, PostgreSQL, Next.js</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/energy-data-lakehouse"><img src="assets/energy.jpg" alt="Dashboard with electricity generation by source and load"></a>
+<b><a href="https://github.com/devdatapl/energy-data-lakehouse">energy-data-lakehouse</a></b><br>
+German electricity market data, from raw files to a tested price forecast. The picture shows sample data.<br>
+<sub>Python, dbt, DuckDB, Dagster</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/experiment-platform"><img src="assets/experiment.jpg" alt="Charts of false positives, statistical power and lost users in simulated experiments"></a>
+<b><a href="https://github.com/devdatapl/experiment-platform">experiment-platform</a></b><br>
+Looking at an A/B test 20 times raises false alarms from 5% to 25%. This service keeps them at 1.5%.<br>
+<sub>Java 21, Kubernetes, Prometheus</sub>
+</td>
+</tr>
+</table>
+
+## All repositories by line
+
+**Data**
+
+- [experiment-platform](https://github.com/devdatapl/experiment-platform): A/B testing service that refuses to answer when the data cannot be trusted
+- [energy-data-lakehouse](https://github.com/devdatapl/energy-data-lakehouse): Parquet ingestion, dbt models and tests, Dagster orchestration, Streamlit dashboard
+
+**AI and full-stack**
+
+- [docintel](https://github.com/devdatapl/docintel): document search and chat with cited sources, user roles and background ingestion
+- [orbit](https://github.com/devdatapl/orbit): multi-tenant project management with permissions, audit log and admin dashboard
+- [pr-sentinel](https://github.com/devdatapl/pr-sentinel): GitHub App that reviews pull requests with security rules and an LLM
+- [alert-triage-agent](https://github.com/devdatapl/alert-triage-agent): LLM agent that investigates security alerts with read-only tools and a labelled evaluation set
+- [llmops-inference-gateway](https://github.com/devdatapl/llmops-inference-gateway): LLM gateway with quotas, fallback, cost metrics and evaluation in CI
+
+**Security**
+
+- [netguard](https://github.com/devdatapl/netguard): network intrusion detection engine in C++20, fuzzed in CI
+- [leakscan](https://github.com/devdatapl/leakscan): secret scanner in Rust for files, staged changes and the whole git history
+- [detection-as-code](https://github.com/devdatapl/detection-as-code): Sigma detection rules with tests, a Go engine and a Sigma-to-SQL compiler
+- [workload-identity-zero-secrets](https://github.com/devdatapl/workload-identity-zero-secrets): cloud access for CI and Kubernetes without stored credentials
+- [secure-gitops-platform](https://github.com/devdatapl/secure-gitops-platform): Argo CD platform that only admits signed images
+
+**Platform**
+
+- [cloud-native-service-cicd](https://github.com/devdatapl/cloud-native-service-cicd): service pipeline with tests, scans, SBOM, signing and provenance
+- [gitops-kubernetes-platform](https://github.com/devdatapl/gitops-kubernetes-platform): Argo CD, Helm, Gateway API and Kyverno policies, promotion by pull request
+- [preview-operator](https://github.com/devdatapl/preview-operator): Kubernetes operator in Go that gives every pull request its own environment
+- [observability-otel-stack](https://github.com/devdatapl/observability-otel-stack): OpenTelemetry, SLO burn-rate alerts with unit tests, runbook
+- [azure-terraform-platform](https://github.com/devdatapl/azure-terraform-platform): AKS, container registry and Key Vault in Terraform, tested with `terraform test`
+- [ansible-linux-provisioning](https://github.com/devdatapl/ansible-linux-provisioning): hardened Linux baseline and k3s
+- [aws-landing-zone](https://github.com/devdatapl/aws-landing-zone): multi-account AWS setup with guardrails and an immutable log archive
+
+## Stack
+
+| | |
+|---|---|
 | Languages | Python, TypeScript, C++, SQL, Bash |
-| Backend | FastAPI, NestJS, Express, REST, OpenAPI |
-| Frontend | React, Next.js, Tailwind CSS, TanStack Query |
-| AI / LLM | OpenAI API, RAG, LlamaIndex, embeddings, structured outputs, LLM evaluation |
-| Data | PostgreSQL, pgvector, DuckDB, dbt, Dagster, Parquet, SQLAlchemy, Drizzle, data modelling |
-| DevOps | Docker, GitHub Actions, Kubernetes, Argo CD, Helm, Terraform, Ansible, AWS, Azure |
-| Observability & security | OpenTelemetry, Prometheus, Grafana, Trivy, cosign, Kyverno, OIDC workload identity |
-| Systems | C++20, CMake, sanitizers (ASan/UBSan), libFuzzer, network protocols |
+| Data | PostgreSQL, pgvector, DuckDB, dbt, Dagster, Parquet, SQLAlchemy, Drizzle |
+| AI | OpenAI API, RAG, LlamaIndex, embeddings, structured outputs, LLM evaluation |
+| Backend and web | FastAPI, NestJS, Express, OpenAPI, React, Next.js, Tailwind CSS |
+| Platform | Docker, Kubernetes, Argo CD, Helm, Terraform, Ansible, GitHub Actions, AWS, Azure |
+| Observability and security | OpenTelemetry, Prometheus, Grafana, Trivy, cosign, Kyverno, workload identity |
 
-#### Projects: AI and full-stack
-
-| Repository | What it shows |
-|------------|---------------|
-| [docintel](https://github.com/devdatapl/docintel) | RAG platform for enterprise documents: upload PDF/DOCX/TXT, chunking, embeddings in PostgreSQL + pgvector, chat with cited sources, RBAC. FastAPI · Next.js · LLM APIs |
-| [orbit](https://github.com/devdatapl/orbit) | Multi-tenant project management: organizations, teams, projects, tasks, permission-based RBAC, transactional audit log, admin dashboard. NestJS · Drizzle · PostgreSQL · Next.js |
-| [pr-sentinel](https://github.com/devdatapl/pr-sentinel) | AI code review GitHub App: signed webhooks, security rules, LLM review with validated inline comments, check runs, evaluation set in CI. TypeScript |
-
-```mermaid
-flowchart LR
-    D[docintel<br/>RAG · pgvector] --- O[orbit<br/>multi-tenant SaaS core]
-    O --- P[pr-sentinel<br/>AI code review]
-    P -. reviews .-> D
-    P -. reviews .-> O
-```
-
-
-#### Projects: data, security and systems
-
-| Repository | What it shows |
-|------------|---------------|
-| [experiment-platform](https://github.com/devdatapl/experiment-platform) | A/B testing service in Java 21: deterministic assignment, CUPED, sample ratio mismatch checks and sequential testing, validated by simulating thousands of experiments; Kubernetes and Prometheus ready |
-| [energy-data-lakehouse](https://github.com/devdatapl/energy-data-lakehouse) | Batch data platform on open German electricity-market data (SMARD): Parquet ingestion, dbt + DuckDB transformations and tests, Dagster orchestration, backtested day-ahead price model, Streamlit dashboard |
-| [netguard](https://github.com/devdatapl/netguard) | Network intrusion detection engine in C++20: hand-written packet decoders, Snort-compatible rules with Aho-Corasick prefilter, flow tracking, EVE JSON alerts; sanitizers and libFuzzer in CI |
-| [alert-triage-agent](https://github.com/devdatapl/alert-triage-agent) | LLM agent for tier-2 triage of IDS alerts (e.g. from netguard): read-only tools, schema-validated verdicts, prompt-injection guardrails, labelled eval set vs. rule baseline |
-| [secure-gitops-platform](https://github.com/devdatapl/secure-gitops-platform) | Kubernetes platform end to end: Argo CD, supply-chain security (SBOM, keyless signing, admission checks), SLO alerting, Azure without static secrets |
-| [preview-operator](https://github.com/devdatapl/preview-operator) | Kubernetes operator in Go: one isolated preview environment per pull request (namespace, quota, network policy, hardened workload, ingress) with TTL cleanup |
-| [leakscan](https://github.com/devdatapl/leakscan) | Secret scanner in Rust for working trees, git history and staged changes; never prints secrets; JSON and SARIF for GitHub code scanning |
-| [detection-as-code](https://github.com/devdatapl/detection-as-code) | Sigma detection rules with labelled tests and MITRE ATT&CK mapping, Go detection engine, Sigma-to-SQL compiler verified by differential testing |
-| [aws-landing-zone](https://github.com/devdatapl/aws-landing-zone) | Multi-account AWS landing zone in Terraform: Organizations, SCP guardrails, immutable log archive, CloudTrail, GuardDuty, Security Hub |
-
-#### Projects: DevOps and platform
-
-One connected platform in seven repositories: a service is built and signed in CI, deployed by
-Argo CD to Kubernetes on infrastructure created with Terraform, monitored with OpenTelemetry,
-and runs without long-lived secrets.
-
-| Repository | What it shows |
-|------------|---------------|
-| [cloud-native-service-cicd](https://github.com/devdatapl/cloud-native-service-cicd) | CI/CD with tests, Trivy, SBOM, keyless cosign signing, SLSA provenance |
-| [azure-terraform-platform](https://github.com/devdatapl/azure-terraform-platform) | AKS, ACR, Key Vault in Terraform; OIDC pipeline, guardrails with `terraform test` |
-| [gitops-kubernetes-platform](https://github.com/devdatapl/gitops-kubernetes-platform) | Argo CD, Helm, Gateway API, Kyverno policies, signature verification, promotion by PR |
-| [observability-otel-stack](https://github.com/devdatapl/observability-otel-stack) | OpenTelemetry Collector, SLO burn-rate alerts with unit tests, runbook, Datadog overlay |
-| [ansible-linux-provisioning](https://github.com/devdatapl/ansible-linux-provisioning) | Hardened Linux baseline and k3s, Molecule idempotence tests |
-| [llmops-inference-gateway](https://github.com/devdatapl/llmops-inference-gateway) | LLM gateway: quotas, fallback, token/cost metrics, golden-set evaluation in CI |
-| [workload-identity-zero-secrets](https://github.com/devdatapl/workload-identity-zero-secrets) | GitHub OIDC and AKS workload identity, machine identity inventory |
-
-```mermaid
-flowchart LR
-    A[service CI<br/>build · scan · sign] --> B[GitOps repo<br/>Argo CD]
-    C[Terraform<br/>AKS · ACR · Key Vault] --> B
-    B --> D[Kubernetes<br/>Kyverno · Gateway API]
-    D --> E[OTel · Prometheus<br/>SLO alerts]
-    F[OIDC / workload identity] -.-> A & C & D
-```
-
-Every repository has a README with an architecture diagram and documented design decisions, and automated checks in GitHub Actions. Most also include tests and a Docker setup.
+Every repository explains its design decisions and runs automated checks in GitHub Actions.
