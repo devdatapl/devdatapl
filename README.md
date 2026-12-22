@@ -70,5 +70,4 @@ flowchart LR
     F[OIDC / workload identity] -.-> A & C & D
 ```
 
-Every repository has a README with architecture diagrams, a section *Architecture Decisions*,
-Docker setup, `.env.example`, API documentation, unit and integration tests and GitHub Actions.
+Every repository has a README with an architecture diagram and documented design decisions, and automated checks in GitHub Actions. Most also include tests and a Docker setup.
