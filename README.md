@@ -3,8 +3,8 @@
 I build and secure data pipelines, AI applications and the platforms they run on.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/network-dark.svg?v=2">
-  <img src="assets/network-light.svg?v=2" width="100%" alt="Transit map of 19 repositories on four lines: data, AI and full-stack, security, and platform. The same repositories are listed below.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/network-dark.svg?v=3">
+  <img src="assets/network-light.svg?v=3" width="100%" alt="Transit map of 23 repositories on four lines: data, AI and full-stack, security, and platform. The same repositories are listed below.">
 </picture>
 
 GitHub Actions redraws this map every Monday from the real build results. [See how](scripts/network_map.py)
@@ -48,12 +48,15 @@ Looking at an A/B test 20 times raises false alarms from 5% to 25%. This service
 
 - [experiment-platform](https://github.com/devdatapl/experiment-platform): A/B testing service that refuses to answer when the data cannot be trusted
 - [energy-data-lakehouse](https://github.com/devdatapl/energy-data-lakehouse): Parquet ingestion, dbt models and tests, Dagster orchestration, Streamlit dashboard
+- [emberkv](https://github.com/devdatapl/emberkv): crash-safe key-value store in C and C++20, tested by cutting the power at every disk operation
+- [eu-decoupling-study](https://github.com/devdatapl/eu-decoupling-study): reproducible study of EU growth and CO₂ emissions, with tested statistics
 
 **AI and full-stack**
 
 - [docintel](https://github.com/devdatapl/docintel): document search and chat with cited sources, user roles and background ingestion
 - [orbit](https://github.com/devdatapl/orbit): multi-tenant project management with permissions, audit log and admin dashboard
 - [pr-sentinel](https://github.com/devdatapl/pr-sentinel): GitHub App that reviews pull requests with security rules and an LLM
+- [einvoice-lens](https://github.com/devdatapl/einvoice-lens): reads German e-invoices in the browser, recalculates every amount and explains errors
 - [alert-triage-agent](https://github.com/devdatapl/alert-triage-agent): LLM agent that investigates security alerts with read-only tools and a labelled evaluation set
 - [llmops-inference-gateway](https://github.com/devdatapl/llmops-inference-gateway): LLM gateway with quotas, fallback, cost metrics and evaluation in CI
 
@@ -61,6 +64,7 @@ Looking at an A/B test 20 times raises false alarms from 5% to 25%. This service
 
 - [netguard](https://github.com/devdatapl/netguard): network intrusion detection engine in C++20, fuzzed in CI
 - [leakscan](https://github.com/devdatapl/leakscan): secret scanner in Rust for files, staged changes and the whole git history
+- [satcheck](https://github.com/devdatapl/satcheck): verifies Bitcoin transactions and blocks in C++20, in agreement with the Bitcoin Core test vectors
 - [detection-as-code](https://github.com/devdatapl/detection-as-code): Sigma detection rules with tests, a Go engine and a Sigma-to-SQL compiler
 - [workload-identity-zero-secrets](https://github.com/devdatapl/workload-identity-zero-secrets): cloud access for CI and Kubernetes without stored credentials
 - [secure-gitops-platform](https://github.com/devdatapl/secure-gitops-platform): Argo CD platform that only admits signed images

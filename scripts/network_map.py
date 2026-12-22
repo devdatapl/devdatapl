@@ -23,7 +23,7 @@ from fontTools.ttLib import TTFont
 
 OWNER = "devdatapl"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-W, H = 1000, 560
+W, H = 1000, 606
 
 
 def row(n: float) -> float:
@@ -34,23 +34,27 @@ def row(n: float) -> float:
 STATIONS = {
     "experiment-platform": (40, row(0), 20, 6),
     "energy-data-lakehouse": (40, row(1), 20, 6),
+    "emberkv": (40, row(2), 20, 6),
+    "eu-decoupling-study": (130, row(3), -66, 30),
     "orbit": (268, row(0), 20, 6),
     "pr-sentinel": (268, row(1), 20, 6),
-    "docintel": (268, row(2), 18, -11),
+    "einvoice-lens": (268, row(2), 20, 6),
+    "docintel": (268, row(3), 18, -11),
     "leakscan": (500, row(0), 20, 6),
     "netguard": (500, row(1), 20, 6),
-    "alert-triage-agent": (500, row(3), 18, -11),
-    "detection-as-code": (500, row(5), 20, 6),
+    "satcheck": (500, row(2), 20, 6),
+    "alert-triage-agent": (500, row(4), 18, -11),
+    "detection-as-code": (500, row(6), 20, 6),
     "cloud-native-service-cicd": (732, row(0), 20, 6),
     "gitops-kubernetes-platform": (732, row(1), 20, 6),
     "preview-operator": (732, row(2), 20, 6),
     "observability-otel-stack": (732, row(3), 20, 6),
     "azure-terraform-platform": (732, row(4), 20, 6),
-    "llmops-inference-gateway": (732, row(5), 20, 6),
-    "ansible-linux-provisioning": (732, row(6), 20, 6),
-    "workload-identity-zero-secrets": (732, row(7), 20, 6),
-    "secure-gitops-platform": (732, row(8), 20, 6),
-    "aws-landing-zone": (732, row(9), 20, 6),
+    "ansible-linux-provisioning": (732, row(5), 20, 6),
+    "llmops-inference-gateway": (732, row(6), 20, 6),
+    "workload-identity-zero-secrets": (732, row(8), 20, 6),
+    "secure-gitops-platform": (732, row(9), 20, 6),
+    "aws-landing-zone": (732, row(10), 20, 6),
 }
 INTERCHANGES = {"docintel", "alert-triage-agent", "detection-as-code", "llmops-inference-gateway"}
 SHARED_TRACK = {"workload-identity-zero-secrets", "secure-gitops-platform", "aws-landing-zone"}
@@ -58,13 +62,13 @@ SHARED_TRACK = {"workload-identity-zero-secrets", "secure-gitops-platform", "aws
 # title, title position, colour on light, colour on dark, corner points of the line
 LINES = [
     ("Data", (40, 44), "#0a6fb8", "#4aa8ee",
-     [(40, row(0)), (40, row(2)), (330, row(2)), (330 + 138, row(5)), (500, row(5))]),
+     [(40, row(0)), (40, row(3)), (330, row(3)), (330 + 138, row(6)), (500, row(6))]),
     ("AI and full-stack", (268, 44), "#c2255c", "#f0709c",
-     [(268, row(0)), (268, row(3)), (604, row(3)), (604 + 92, row(5)), (732, row(5))]),
+     [(268, row(0)), (268, row(4)), (604, row(4)), (604 + 92, row(6)), (732, row(6))]),
     ("Security", (500, 44), "#b45f06", "#f2a33c",
-     [(500, row(0)), (500, row(6.5)), (720, row(6.5)), (720, row(9))]),
+     [(500, row(0)), (500, row(7.5)), (720, row(7.5)), (720, row(10))]),
     ("Platform", (732, 44), "#23824a", "#4cc27b",
-     [(732, row(0)), (732, row(9))]),
+     [(732, row(0)), (732, row(10))]),
 ]
 THEMES = {
     "light": {"bg": "#ffffff", "ink": "#1f2328", "soft": "#59636e", "pick": 2},
@@ -185,18 +189,18 @@ def draw(theme: str, statuses: dict[str, str]) -> str:
     out += trains
     for name in STATIONS:
         x = STATIONS[name][0]
-        colour = next(l[t["pick"]] for l in LINES if l[1][0] == x)
+        colour = next((l for l in LINES if l[1][0] == x), LINES[0])[t["pick"]]
         out.append(station(name, statuses[name], t, colour))
 
     # headline and key, in the free corner under the data line
-    out.append(text("What I build,", 33, 392, 42, t["ink"], 800))
-    out.append(text("and where it connects", 33, 436, 42, t["ink"], 800))
+    out.append(text("What I build,", 33, 438, 42, t["ink"], 800))
+    out.append(text("and where it connects", 33, 482, 42, t["ink"], 800))
     out.append(text("Black rings are projects that serve two topics."
                     if theme == "light" else "White rings are projects that serve two topics.",
-                    33, 474, 17, t["soft"], 400))
-    out.append(text(summary + ".", 33, 498, 17, t["soft"], 400))
+                    33, 520, 17, t["soft"], 400))
+    out.append(text(summary + ".", 33, 544, 17, t["soft"], 400))
     if "failed" in statuses.values():
-        out.append(text("Red stations need a fix.", 33, 522, 17, t["soft"], 400))
+        out.append(text("Red stations need a fix.", 33, 568, 17, t["soft"], 400))
     out.insert(3, glyph_defs("".join(out)))
     out.append("</svg>")
     return "\n".join(out) + "\n"

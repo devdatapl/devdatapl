@@ -34,4 +34,4 @@ def test_map_is_valid_svg_and_reports_failures():
     for theme in m.THEMES:
         svg = m.draw(theme, statuses)
         ET.fromstring(svg)
-        assert "18 of 19 builds passing" in svg
+        assert f"{len(statuses) - 1} of {len(statuses)} builds passing" in svg
