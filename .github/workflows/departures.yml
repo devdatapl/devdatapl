@@ -1,17 +1,17 @@
-name: network map
+name: departures
 
 on:
   schedule:
     - cron: "17 5 * * 1"   # Mondays
   push:
     branches: [main]
-    paths: ["scripts/**", "README.md", ".github/workflows/network-map.yml"]
+    paths: ["scripts/**", "README.md", ".github/workflows/departures.yml"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency: network-map
+concurrency: departures
 
 jobs:
   draw:
@@ -23,15 +23,15 @@ jobs:
           python-version: "3.12"
       - run: pip install fonttools==4.67.0 pytest==8.4.2
       - run: pytest -q scripts
-      - name: Read build results and draw the map
-        run: python scripts/network_map.py
+      - name: Read build results and draw the timetable
+        run: python scripts/departures.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Commit if the map changed
+      - name: Commit if the timetable changed
         run: |
           git add assets
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update network map"
+          git commit -m "Update timetable"
           git push
