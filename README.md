@@ -2,9 +2,9 @@
 
 I build and secure data pipelines, AI applications and the platforms they run on.
 
-<a href="#all-repositories"><img src="assets/departures.svg" width="100%" alt="Yellow departure sheet with 23 repositories, the length of their latest build and their main tools. The same repositories are listed below."></a>
+<a href="#all-repositories"><img src="assets/stack.svg" width="100%" alt="Exploded drawing of 23 repositories as blocks on four plates. From top to bottom: AI and full-stack, data, security, platform. The same repositories are listed below."></a>
 
-The times are real: GitHub Actions reads them from the builds and [prints a new sheet](scripts/departures.py) every Monday.
+The height of a block is the length of its latest build. GitHub Actions measures and [redraws it](scripts/stack.py) every Monday.
 
 ## Six to start with
 

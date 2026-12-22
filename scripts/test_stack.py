@@ -1,6 +1,6 @@
 import xml.etree.ElementTree as ET
 
-import departures as d
+import stack as d
 
 
 def run(path, conclusion, secs=60, event="push"):
@@ -28,7 +28,7 @@ def test_every_repository_is_linked_in_the_readme():
     assert len(set(d.REPOSITORIES)) == len(d.REPOSITORIES)
 
 
-def test_poster_is_valid_svg_and_marks_failures():
+def test_picture_is_valid_svg_and_marks_failures():
     builds = {n: (True, 65) for n in d.REPOSITORIES}
     good = d.draw(builds)
     bad = d.draw(builds | {"orbit": (False, 65)})
