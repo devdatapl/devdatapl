@@ -58,197 +58,151 @@ Every repository answers one. Click for the answer.
 ### For people at work
 
 <details>
-<summary>Where in our documents does it say that?</summary>
-<br>
+<summary>Where in our documents does it say that? &nbsp;<sub>docintel</sub></summary>
 
-Every answer in the chat names the document and the page it came from. If no passage fits the question, the model is not even asked. People only see their own documents. [docintel](https://github.com/devdatapl/docintel)
+> Every answer in the chat names the document and the page it came from. If no passage fits the question, the model is not even asked. People only see their own documents. [Open docintel](https://github.com/devdatapl/docintel)
 
-<br>
 </details>
 <details>
-<summary>Who changed this task, and what did it say before?</summary>
-<br>
+<summary>Who changed this task, and what did it say before? &nbsp;<sub>orbit</sub></summary>
 
-Each change is saved together with the person and the changed fields, in the same transaction as the change itself. The end-to-end tests run against a real PostgreSQL. [orbit](https://github.com/devdatapl/orbit)
+> Each change is saved together with the person and the changed fields, in the same transaction as the change itself. The end-to-end tests run against a real PostgreSQL. [Open orbit](https://github.com/devdatapl/orbit)
 
-<br>
 </details>
 <details>
-<summary>Is this invoice even correct?</summary>
-<br>
+<summary>Is this invoice even correct? &nbsp;<sub>einvoice-lens</sub></summary>
 
-It recalculates the lines, the VAT and the totals of a German e-invoice and shows the sum next to each mistake. The file never leaves the browser. [einvoice-lens](https://github.com/devdatapl/einvoice-lens)
+> It recalculates the lines, the VAT and the totals of a German e-invoice and shows the sum next to each mistake. The file never leaves the browser. [Open einvoice-lens](https://github.com/devdatapl/einvoice-lens)
 
-<br>
 </details>
 <details>
-<summary>What if the AI reviewer comments on a line that does not exist?</summary>
-<br>
+<summary>What if the AI reviewer comments on a line that does not exist? &nbsp;<sub>pr-sentinel</sub></summary>
 
-The comment is dropped and counted. Every finding has to match a line that the pull request really adds. Twelve fixed security rules run next to it, without any model. [pr-sentinel](https://github.com/devdatapl/pr-sentinel)
+> The comment is dropped and counted. Every finding has to match a line that the pull request really adds. Twelve fixed security rules run next to it, without any model. [Open pr-sentinel](https://github.com/devdatapl/pr-sentinel)
 
-<br>
 </details>
 <details>
-<summary>What if the attacker writes instructions for the AI?</summary>
-<br>
+<summary>What if the attacker writes instructions for the AI? &nbsp;<sub>alert-triage-agent</sub></summary>
 
-Web addresses and browser names in an alert come from the attacker, so the agent handles them as data. An incident that tries to talk to the AI cannot be closed automatically. The agent can only read, and a person approves every action. [alert-triage-agent](https://github.com/devdatapl/alert-triage-agent)
+> Web addresses and browser names in an alert come from the attacker, so the agent handles them as data. An incident that tries to talk to the AI cannot be closed automatically. The agent can only read, and a person approves every action. [Open alert-triage-agent](https://github.com/devdatapl/alert-triage-agent)
 
-<br>
 </details>
 <details>
-<summary>Which team used up all the tokens?</summary>
-<br>
+<summary>Which team used up all the tokens? &nbsp;<sub>llmops-inference-gateway</sub></summary>
 
-The gateway counts tokens and estimated cost per team and sets a limit per minute. If a model server fails, it tries again and then switches to another one. [llmops-inference-gateway](https://github.com/devdatapl/llmops-inference-gateway)
+> The gateway counts tokens and estimated cost per team and sets a limit per minute. If a model server fails, it tries again and then switches to another one. [Open llmops-inference-gateway](https://github.com/devdatapl/llmops-inference-gateway)
 
-<br>
 </details>
 
 ### In the data
 
 <details>
-<summary>What makes electricity expensive in Germany?</summary>
-<br>
+<summary>What makes electricity expensive in Germany? &nbsp;<sub>energy-data-lakehouse</sub></summary>
 
-The pipeline sets the price against the demand that wind and sun do not cover. Raw files are checked, modelled in dbt and compared with two simple guesses. The demo uses generated data, <code>make live</code> fetches the real figures. [energy-data-lakehouse](https://github.com/devdatapl/energy-data-lakehouse)
+> The pipeline sets the price against the demand that wind and sun do not cover. Raw files are checked, modelled in dbt and compared with two simple guesses. The demo uses generated data, <code>make live</code> fetches the real figures. [Open energy-data-lakehouse](https://github.com/devdatapl/energy-data-lakehouse)
 
-<br>
 </details>
 <details>
-<summary>What happens if you look at an A/B test every day?</summary>
-<br>
+<summary>What happens if you look at an A/B test every day? &nbsp;<sub>experiment-platform</sub></summary>
 
-You find winners that do not exist. An ordinary t-test, checked 20 times, is wrong in 25% of cases. The sequential test used here stays at 1.5%. If users go missing on one side, the service refuses to answer. [experiment-platform](https://github.com/devdatapl/experiment-platform)
+> You find winners that do not exist. Where there is no difference at all, an ordinary t-test checked 20 times still reports one in 25% of cases. The sequential test used here stays at 1.5%. If users go missing on one side, the service refuses to answer. [Open experiment-platform](https://github.com/devdatapl/experiment-platform)
 
-<br>
 </details>
 <details>
-<summary>Can an economy grow while its emissions fall?</summary>
-<br>
+<summary>Can an economy grow while its emissions fall? &nbsp;<sub>eu-decoupling-study</sub></summary>
 
-In the EU it did. From 1990 to 2022 GDP grew by 95% and CO₂ fell by 18%, with imports counted. The report also says how uncertain these numbers are. [eu-decoupling-study](https://github.com/devdatapl/eu-decoupling-study)
+> In the EU it did. From 1990 to 2022 GDP grew by 95% and CO₂ fell by 18%, with imports counted. The report also says how uncertain these numbers are. [Open eu-decoupling-study](https://github.com/devdatapl/eu-decoupling-study)
 
-<br>
 </details>
 <details>
-<summary>What is left after the power fails in the middle of a write?</summary>
-<br>
+<summary>What is left after the power fails in the middle of a write? &nbsp;<sub>emberkv</sub></summary>
 
-Everything that was confirmed. The tests simulate about 20,900 power failures, at every single disk operation, and no confirmed write was lost. [emberkv](https://github.com/devdatapl/emberkv)
+> Everything that was confirmed. The tests simulate about 20,900 power failures, at every single disk operation, and no confirmed write was lost. [Open emberkv](https://github.com/devdatapl/emberkv)
 
-<br>
 </details>
 
 ### Against attackers
 
 <details>
-<summary>What does an attack look like on the wire?</summary>
-<br>
+<summary>What does an attack look like on the wire? &nbsp;<sub>netguard</sub></summary>
 
-Its demo capture hides seven attacks between ordinary packets, among them a port scan and Log4Shell. netguard finds all seven. The packet decoder is written by hand and fuzzed on every push. [netguard](https://github.com/devdatapl/netguard)
+> Its demo capture hides seven attacks between ordinary packets, among them a port scan and Log4Shell. netguard finds all seven. The packet decoder is written by hand and fuzzed on every push. [Open netguard](https://github.com/devdatapl/netguard)
 
-<br>
 </details>
 <details>
-<summary>The password was deleted. Is it gone?</summary>
-<br>
+<summary>The password was deleted. Is it gone? &nbsp;<sub>leakscan</sub></summary>
 
-No, it is still in the git history. leakscan finds it there and names the commit that added it. The report never shows the secret itself. [leakscan](https://github.com/devdatapl/leakscan)
+> No, it is still in the git history. leakscan finds it there and names the commit that added it. The report never shows the secret itself. [Open leakscan](https://github.com/devdatapl/leakscan)
 
-<br>
 </details>
 <details>
-<summary>Is this Bitcoin payment valid?</summary>
-<br>
+<summary>Is this Bitcoin payment valid? &nbsp;<sub>satcheck</sub></summary>
 
-Most programs ask a library. satcheck works it out itself, from the hash to the signature. It agrees with every Bitcoin Core test case it was given. [satcheck](https://github.com/devdatapl/satcheck)
+> Most programs ask a library. satcheck works it out itself, from the hash to the signature. It agrees with every Bitcoin Core test case it was given. [Open satcheck](https://github.com/devdatapl/satcheck)
 
-<br>
 </details>
 <details>
-<summary>Would anyone notice the break-in?</summary>
-<br>
+<summary>Would anyone notice the break-in? &nbsp;<sub>detection-as-code</sub></summary>
 
-A simulated attack moves from a build server into the AWS account. It should raise 15 alerts, and it raises exactly those 15. [detection-as-code](https://github.com/devdatapl/detection-as-code)
+> A simulated attack moves from a build server into the AWS account. It should raise 15 alerts, and it raises exactly those 15. [Open detection-as-code](https://github.com/devdatapl/detection-as-code)
 
-<br>
 </details>
 <details>
-<summary>Why does this pipeline still have a password?</summary>
-<br>
+<summary>Why does this pipeline still have a password? &nbsp;<sub>workload-identity-zero-secrets</sub></summary>
 
-It does not need one. Pipelines and pods on Azure get tokens that expire after about an hour. A small tool lists the accounts that still use old secrets and those nobody owns. [workload-identity-zero-secrets](https://github.com/devdatapl/workload-identity-zero-secrets)
+> It does not need one. Pipelines and pods on Azure get tokens that expire after about an hour. A small tool lists the accounts that still use old secrets and those nobody owns. [Open workload-identity-zero-secrets](https://github.com/devdatapl/workload-identity-zero-secrets)
 
-<br>
 </details>
 <details>
-<summary>How do we know this container is ours?</summary>
-<br>
+<summary>How do we know this container is ours? &nbsp;<sub>secure-gitops-platform</sub></summary>
 
-By its signature. The pipeline signs every image, and the cluster policy only admits images that this pipeline has signed. [secure-gitops-platform](https://github.com/devdatapl/secure-gitops-platform)
+> By its signature. The pipeline signs every image, and the cluster policy only admits images that this pipeline has signed. [Open secure-gitops-platform](https://github.com/devdatapl/secure-gitops-platform)
 
-<br>
 </details>
 
 ### Underneath
 
 <details>
-<summary>What has to happen before code may ship?</summary>
-<br>
+<summary>What has to happen before code may ship? &nbsp;<sub>cloud-native-service-cicd</sub></summary>
 
-The tests pass, no secret turns up in the history and the finished image is scanned. All of that comes before the upload. Then the image is signed and gets a list of its parts. [cloud-native-service-cicd](https://github.com/devdatapl/cloud-native-service-cicd)
+> The tests pass, no secret turns up in the history and the finished image is scanned. All of that comes before the upload. Then the image is signed and gets a list of its parts. [Open cloud-native-service-cicd](https://github.com/devdatapl/cloud-native-service-cicd)
 
-<br>
 </details>
 <details>
-<summary>Who is allowed to change production?</summary>
-<br>
+<summary>Who is allowed to change production? &nbsp;<sub>gitops-kubernetes-platform</sub></summary>
 
-Nobody directly. A change goes through a reviewed pull request, and Argo CD brings the cluster in line with Git. The image that was tested in dev is, byte for byte, the one that runs in production. [gitops-kubernetes-platform](https://github.com/devdatapl/gitops-kubernetes-platform)
+> Nobody directly. A change goes through a reviewed pull request, and Argo CD brings the cluster in line with Git. The image that was tested in dev is, byte for byte, the one that runs in production. [Open gitops-kubernetes-platform](https://github.com/devdatapl/gitops-kubernetes-platform)
 
-<br>
 </details>
 <details>
-<summary>Can I try this change before it is merged?</summary>
-<br>
+<summary>Can I try this change before it is merged? &nbsp;<sub>preview-operator</sub></summary>
 
-Yes. The operator gives every pull request its own sealed-off environment with a web address and deletes it when the time is up. [preview-operator](https://github.com/devdatapl/preview-operator)
+> Yes. The operator gives every pull request its own sealed-off environment with a web address and deletes it when the time is up. [Open preview-operator](https://github.com/devdatapl/preview-operator)
 
-<br>
 </details>
 <details>
-<summary>When should the phone ring at night?</summary>
-<br>
+<summary>When should the phone ring at night? &nbsp;<sub>observability-otel-stack</sub></summary>
 
-At 10% errors it has to, at 0.2% it must stay quiet. Both are unit tests, so nobody can break an alert by accident. [observability-otel-stack](https://github.com/devdatapl/observability-otel-stack)
+> At 10% errors it has to, at 0.2% it must stay quiet. Both are unit tests, so nobody can break an alert by accident. [Open observability-otel-stack](https://github.com/devdatapl/observability-otel-stack)
 
-<br>
 </details>
 <details>
-<summary>What if someone forgets a safety setting?</summary>
-<br>
+<summary>What if someone forgets a safety setting? &nbsp;<sub>azure-terraform-platform</sub></summary>
 
-Then there is no production. Terraform refuses the plan if the cluster is open to the internet or the key vault could be wiped. [azure-terraform-platform](https://github.com/devdatapl/azure-terraform-platform)
+> Then there is no production. Terraform refuses the plan if the cluster is open to the internet or the key vault could be wiped. [Open azure-terraform-platform](https://github.com/devdatapl/azure-terraform-platform)
 
-<br>
 </details>
 <details>
-<summary>What happens if you run the setup twice?</summary>
-<br>
+<summary>What happens if you run the setup twice? &nbsp;<sub>ansible-linux-provisioning</sub></summary>
 
-The second time, nothing. The test does it on Debian and Ubuntu and fails if the second run changes anything. The setup also stops before it could lock you out. [ansible-linux-provisioning](https://github.com/devdatapl/ansible-linux-provisioning)
+> The second time, nothing. The test does it on Debian and Ubuntu and fails if the second run changes anything. The setup also stops before it could lock you out. [Open ansible-linux-provisioning](https://github.com/devdatapl/ansible-linux-provisioning)
 
-<br>
 </details>
 <details>
-<summary>How would you destroy the evidence in this cloud?</summary>
-<br>
+<summary>How would you destroy the evidence in this cloud? &nbsp;<sub>aws-landing-zone</sub></summary>
 
-With great difficulty. The logs of all accounts go to a separate archive and stay locked there for 400 days, and member accounts may not switch logging off. All rules are tested without an AWS account. [aws-landing-zone](https://github.com/devdatapl/aws-landing-zone)
+> With great difficulty. The logs of all accounts go to a separate archive and stay locked there for 400 days, and member accounts may not switch logging off. All rules are tested without an AWS account. [Open aws-landing-zone](https://github.com/devdatapl/aws-landing-zone)
 
-<br>
 </details>
 
 ## Follow one thing
