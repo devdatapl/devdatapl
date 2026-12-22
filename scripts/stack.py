@@ -1,10 +1,10 @@
 """Draws the picture in the profile README from the build results on GitHub.
 
-Four plates stand on top of each other like the parts of an exploded drawing:
-applications, data, security, platform. Every repository is a block, and its
-height is the length of its latest build on main. In a browser the blocks rise
-once, one second for each minute of build time. A failing build is red. Text is
-converted to outlines, because an SVG inside an <img> cannot load fonts.
+A closed slab opens into four plates, like an exploded drawing: applications,
+data, security, platform. Every repository is a block that rises from its plate.
+The height of a block is the length of its latest build on main, and a failing
+build is red. Viewers who prefer reduced motion see the open drawing at once.
+Text is converted to outlines, because an SVG inside an <img> cannot load fonts.
 
     python scripts/stack.py            # read build results from GitHub
 """
@@ -26,49 +26,26 @@ OWNER = "devdatapl"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 YELLOW, BLACK, WHITE, RED = "#ffd000", "#000000", "#ffffff", "#b3000c"
 
-# topic, top to bottom -> [(repository, main tools)], first entry at the top right
+# topics from top to bottom, the first repository stands at the top right
 LAYERS = {
-    "AI and full-stack": [
-        ("docintel", "FastAPI, pgvector, Next.js"),
-        ("orbit", "NestJS, PostgreSQL, Next.js"),
-        ("einvoice-lens", "TypeScript, React, Vite"),
-        ("pr-sentinel", "TypeScript, Express, GitHub App"),
-        ("alert-triage-agent", "TypeScript, LLM tools"),
-        ("llmops-inference-gateway", "FastAPI, Ollama"),
-    ],
-    "Data": [
-        ("energy-data-lakehouse", "dbt, DuckDB, Dagster"),
-        ("experiment-platform", "Java 21, Prometheus"),
-        ("eu-decoupling-study", "Python, pandas, SciPy"),
-        ("emberkv", "C, C++20, libFuzzer"),
-    ],
-    "Security": [
-        ("netguard", "C++20, pcap, libFuzzer"),
-        ("leakscan", "Rust, git, SARIF"),
-        ("satcheck", "C++20, secp256k1"),
-        ("detection-as-code", "Sigma, Go, DuckDB"),
-        ("workload-identity-zero-secrets", "Terraform, OIDC"),
-        ("secure-gitops-platform", "Kyverno, cosign"),
-    ],
-    "Platform": [
-        ("cloud-native-service-cicd", "Trivy, SBOM, cosign"),
-        ("gitops-kubernetes-platform", "Argo CD, Helm"),
-        ("preview-operator", "Go, Kubernetes"),
-        ("observability-otel-stack", "OpenTelemetry, Grafana"),
-        ("azure-terraform-platform", "Terraform, AKS"),
-        ("ansible-linux-provisioning", "Ansible, Molecule, k3s"),
-        ("aws-landing-zone", "Terraform, OPA"),
-    ],
+    "AI and full-stack": ["docintel", "orbit", "einvoice-lens", "pr-sentinel", "alert-triage-agent",
+                          "llmops-inference-gateway"],
+    "Data": ["energy-data-lakehouse", "experiment-platform", "eu-decoupling-study", "emberkv"],
+    "Security": ["netguard", "leakscan", "satcheck", "detection-as-code", "workload-identity-zero-secrets",
+                 "secure-gitops-platform"],
+    "Platform": ["cloud-native-service-cicd", "gitops-kubernetes-platform", "preview-operator",
+                 "observability-otel-stack", "azure-terraform-platform", "ansible-linux-provisioning",
+                 "aws-landing-zone"],
 }
-REPOSITORIES = [name for rows in LAYERS.values() for name, _ in rows]
+REPOSITORIES = [name for names in LAYERS.values() for name in names]
 
-W, PAD = 1000, 40
-SLOTS, STEP, BLOCK = 7, 50, 30  # places on a plate, distance between them, side of a block
-DEPTH, THICK = 74, 30  # plate
-LAYER = 190  # vertical distance between plates
-FIRST = 396  # left corner of the first plate
-LABEL = 476  # left edge of the label column
-H = FIRST + LAYER * (len(LAYERS) - 1) + 104
+W, LEFT = 1000, 190  # picture, left corner of the plates
+SLOTS, STEP, BLOCK = 7, 46, 27  # places on a plate, distance between them, side of a block
+DEPTH, THICK = 66, 25  # plate
+LAYER = 166  # vertical distance between the open plates
+FIRST = 236  # left corner of the first plate
+LABEL = 590  # left edge of the names
+H = FIRST + LAYER * (len(LAYERS) - 1) + 86
 COS, SIN = 3**0.5 / 2, 0.5
 
 
@@ -142,18 +119,18 @@ def read_builds(repo: str) -> tuple[bool, int] | None:
 
 def point(y0: float, u: float, v: float, z: float = 0) -> tuple[float, float]:
     """Isometric projection: u runs up and to the right, v down and to the right, z up."""
-    return PAD + (u + v) * COS, y0 + (v - u) * SIN - z
+    return LEFT + (u + v) * COS, y0 + (v - u) * SIN - z
 
 
 def polygon(points, fill: str, stroke: str = BLACK, extra: str = "") -> str:
     pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
-    return f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="1.6" stroke-linejoin="round"{extra}/>'
+    return f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="1.3" stroke-linejoin="round"{extra}/>'
 
 
 def edge_text(s: str, y0: float, u: float, size: float, weight: int) -> str:
     """Text on the front edge of a plate."""
     x, y = point(y0, u, DEPTH)
-    flat = text(s, 0, 0, size, weight, YELLOW)
+    flat = text(s, 0, 0, size, weight)
     return f'<g transform="matrix({COS:.4f} {-SIN} 0 1 {x:.1f} {y + THICK / 2 + size * 0.35:.1f})">{flat}</g>'
 
 
@@ -161,12 +138,13 @@ def plate(y0: float) -> str:
     u = SLOTS * STEP + 14
     a, b, c, d = (point(y0, *p) for p in ((0, 0), (u, 0), (u, DEPTH), (0, DEPTH)))
     down = [(x, y + THICK) for x, y in (a, d, c)]
-    return polygon([a, d, c, down[2], down[1], down[0]], BLACK) + polygon([a, b, c, d], WHITE)
+    return (polygon([a, d, c, down[2], down[1], down[0]], WHITE) + polygon([a, b, c, d], WHITE)
+            + f'<path d="M{d[0]:.1f} {d[1]:.1f}v{THICK}" stroke="{BLACK}" stroke-width="1.3"/>')
 
 
 def block(y0: float, slot: int, secs: int, passed: bool, n: int) -> tuple[str, tuple[float, float]]:
     """A block with its rise animation, and the point where the leader line starts."""
-    u, v, z = 12 + slot * STEP, 14, 8 + secs * 0.27
+    u, v, z = 12 + slot * STEP, 12, 7 + secs * 0.25
     base = [point(y0, u, v + BLOCK), point(y0, u + BLOCK, v + BLOCK), point(y0, u + BLOCK, v), point(y0, u, v)]
     left, front, right, back = base[3], base[0], base[1], base[2]
     top = [(x, y - z) for x, y in (left, front, right, back)]
@@ -178,46 +156,45 @@ def block(y0: float, slot: int, secs: int, passed: bool, n: int) -> tuple[str, t
             (right[0] + 2, y0 - 900), (left[0] - 2, y0 - 900)]
     pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in clip)
     svg = (f'<clipPath id="c{n}"><polygon points="{pts}"/></clipPath><g clip-path="url(#c{n})">'
-           f'<g class="rise" style="--z:{z + BLOCK:.0f}px;animation-duration:{max(secs / 60, 0.3):.2f}s">{faces}</g></g>')
+           f'<g class="rise" style="--z:{z + BLOCK + 4:.0f}px;animation-duration:{0.5 + secs / 120:.2f}s">{faces}</g></g>')
     return svg, ((front[0] + right[0]) / 2, (front[1] + right[1]) / 2)
 
 
 def draw(builds: dict[str, tuple[bool, int]]) -> str:
     passing = sum(ok for ok, _ in builds.values())
-    summary = f"{passing} of {len(builds)} builds passing"
-    out = [f'<rect width="{W}" height="{H}" fill="{YELLOW}"/>']
-    out.append(text("What I build,", PAD - 3, 82, 58, 800))
-    out.append(text("and what it stands on", PAD - 3, 138, 58, 800))
-    n = 0
-    far = SLOTS * STEP + 14
-    # guide lines of the exploded drawing, behind the plates
-    for u, v in ((0, 0), (0, DEPTH), (far, DEPTH), (far, 0)):
+    far, last = SLOTS * STEP + 14, len(LAYERS) - 1
+    out = [f'<rect width="{W}" height="{H}" fill="{WHITE}"/>', '<g class="late">']
+    for u, v in ((0, 0), (0, DEPTH), (far, DEPTH), (far, 0)):  # guide lines of the exploded drawing
         x, y = point(FIRST, u, v)
-        out.append(f'<path d="M{x:.1f} {y:.1f}v{LAYER * (len(LAYERS) - 1)}" stroke="{BLACK}" stroke-dasharray="2 5"/>')
-    for i, (title, rows) in enumerate(LAYERS.items()):
-        y0 = FIRST + LAYER * i
+        out.append(f'<path d="M{x:.1f} {y:.1f}v{LAYER * last}" stroke="{BLACK}" stroke-dasharray="1.5 5"/>')
+    out.append("</g>")
+    names, n = [], 0
+    for i in range(last, -1, -1):  # from the bottom, so that upper plates cover lower ones while closed
+        title, y0 = list(LAYERS)[i], FIRST + LAYER * i
+        out.append(f'<g class="plate" style="--y:{(last / 2 - i) * (LAYER - THICK):.0f}px">')
         out.append(plate(y0))
-        out.append(edge_text(title, y0, 12, 23, 700))
-        for j, (name, tools) in enumerate(rows):
+        out.append(edge_text(title, y0, 9, 15.5, 700))
+        for j, name in enumerate(LAYERS[title]):
             passed, secs = builds[name]
-            ink = BLACK if passed else RED
             shape, (x, y) = block(y0, SLOTS - 1 - j, secs, passed, n)
             n += 1
             out.append(shape)
-            out.append(f'<path d="M{x:.1f} {y:.1f}H{LABEL - 10}" stroke="{ink}"/>'
-                       f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{ink}"/>')
-            out.append(text(f"{secs // 60}:{secs % 60:02d}", LABEL + 34, y + 6.5, 19, 700, ink, right=True))
-            out.append(text(name, LABEL + 46, y + 6.5, 19, 700, ink))
-            out.append(text(tools if passed else "build failing", W - PAD, y + 6, 15.5, 500, ink, right=True))
-    out.append(text(summary, W - PAD, 112, 21, 700, right=True))
-    out.append(text("Height and time: latest build, tests included", W - PAD, 137, 16, 500, right=True))
+            ink = BLACK if passed else RED
+            names.append(f'<path d="M{x:.1f} {y:.1f}H{LABEL - 12}" stroke="{ink}" stroke-width=".8"/>'
+                         f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="{ink}"/>'
+                         + text(name, LABEL, y + 6.2, 19, 500, ink))
+        out.append("</g>")
+    out += ['<g class="late">', *names, "</g>"]
     body = "\n".join(out)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img">\n'
             f"<title>Exploded drawing of {len(builds)} repositories on four plates: AI and full-stack, data, "
-            f"security, platform. {summary}.</title>\n"
-            "<style>.rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}"
+            f"security, platform. {passing} of {len(builds)} builds passing.</title>\n"
+            "<style>.plate{animation:open 1.6s .9s cubic-bezier(.65,0,.2,1) both}"
+            ".rise{animation:rise 1s 2.3s cubic-bezier(.2,.7,.2,1) both}.late{animation:show .9s 2.9s both}"
+            "@keyframes open{from{transform:translateY(var(--y))}to{transform:none}}"
             "@keyframes rise{from{transform:translateY(var(--z))}to{transform:none}}"
-            "@media (prefers-reduced-motion:reduce){.rise{animation:none}}</style>\n"
+            "@keyframes show{from{opacity:0}to{opacity:1}}"
+            "@media (prefers-reduced-motion:reduce){.plate,.rise,.late{animation:none}}</style>\n"
             f"{glyph_defs(body)}\n{body}\n</svg>\n")
 
 
