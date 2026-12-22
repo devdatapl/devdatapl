@@ -195,7 +195,7 @@ def main() -> None:
     print(json.dumps(builds, indent=2))
     if None in builds.values():
         sys.exit("Some builds could not be read, keeping the previous picture.")
-    (ROOT / "assets/stack.svg").write_text(draw(builds))
+    (ROOT / "assets/plates.svg").write_text(draw(builds))
 
 
 if __name__ == "__main__":

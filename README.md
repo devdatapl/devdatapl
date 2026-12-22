@@ -2,7 +2,7 @@
 
 I build and secure data pipelines, AI applications and the platforms they run on.
 
-<a href="#all-repositories"><img src="assets/stack.svg?v=3" width="100%" alt="Exploded drawing of 23 repositories as blocks on four plates. From top to bottom: AI and full-stack, data, security, platform. The same repositories are listed below."></a>
+<a href="#all-repositories"><img src="assets/plates.svg" width="100%" alt="Exploded drawing of 23 repositories as blocks on four plates. From top to bottom: AI and full-stack, data, security, platform. The same repositories are listed below."></a>
 
 ## Six to start with
 
