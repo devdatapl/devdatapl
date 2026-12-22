@@ -127,13 +127,6 @@ def polygon(points, fill: str, stroke: str = BLACK, extra: str = "") -> str:
     return f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="1.3" stroke-linejoin="round"{extra}/>'
 
 
-def edge_text(s: str, y0: float, u: float, size: float, weight: int) -> str:
-    """Text on the front edge of a plate."""
-    x, y = point(y0, u, DEPTH)
-    flat = text(s, 0, 0, size, weight)
-    return f'<g transform="matrix({COS:.4f} {-SIN} 0 1 {x:.1f} {y + THICK / 2 + size * 0.35:.1f})">{flat}</g>'
-
-
 def plate(y0: float) -> str:
     u = SLOTS * STEP + 14
     a, b, c, d = (point(y0, *p) for p in ((0, 0), (u, 0), (u, DEPTH), (0, DEPTH)))
@@ -173,7 +166,6 @@ def draw(builds: dict[str, tuple[bool, int]]) -> str:
         title, y0 = list(LAYERS)[i], FIRST + LAYER * i
         out.append(f'<g class="plate" style="--y:{(last / 2 - i) * (LAYER - THICK):.0f}px">')
         out.append(plate(y0))
-        out.append(edge_text(title, y0, 9, 15.5, 700))
         for j, name in enumerate(LAYERS[title]):
             passed, secs = builds[name]
             shape, (x, y) = block(y0, SLOTS - 1 - j, secs, passed, n)
