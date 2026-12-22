@@ -2,7 +2,7 @@
 
 I build and secure data pipelines, AI applications and the platforms they run on.
 
-<a href="#twenty-three-questions"><img src="assets/plates.svg" width="100%" alt="Exploded drawing of 23 repositories as blocks on four plates. From top to bottom: AI and full-stack, data, security, platform. The same repositories are listed below."></a>
+<a href="#and-the-rest"><img src="assets/plates.svg" width="100%" alt="Exploded drawing of 23 repositories as blocks on four plates. From top to bottom: AI and full-stack, data, security, platform. The same repositories are listed below."></a>
 
 ## Six to start with
 
@@ -51,170 +51,146 @@ Has the EU economy grown without more CO₂? A study that anyone can recompute, 
 </tr>
 </table>
 
-## Twenty-three questions
+## And the rest
 
-Every repository answers one. Click for the answer.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/emberkv"><img src="assets/emberkv.png" alt="Output of emberkv"></a>
+<b><a href="https://github.com/devdatapl/emberkv">emberkv</a></b><br>
+Crash-safe key-value store, tested by cutting the power at every disk operation.<br>
+<sub>C, C++20, libFuzzer</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/pr-sentinel"><img src="assets/pr-sentinel.png" alt="Review comment with four findings"></a>
+<b><a href="https://github.com/devdatapl/pr-sentinel">pr-sentinel</a></b><br>
+GitHub App that reviews pull requests with security rules and an LLM.<br>
+<sub>TypeScript, Express, GitHub App</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/alert-triage-agent"><img src="assets/alert-triage-agent.png" alt="Output of alert-triage-agent"></a>
+<b><a href="https://github.com/devdatapl/alert-triage-agent">alert-triage-agent</a></b><br>
+LLM agent that investigates security alerts with read-only tools. A person approves every action.<br>
+<sub>TypeScript, LLM tools, evaluation</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/llmops-inference-gateway"><img src="assets/llmops-inference-gateway.png" alt="Output of llmops-inference-gateway"></a>
+<b><a href="https://github.com/devdatapl/llmops-inference-gateway">llmops-inference-gateway</a></b><br>
+One entrance to all language models, with quotas, fallback and cost per team.<br>
+<sub>Python, FastAPI, Ollama</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/netguard"><img src="assets/netguard.png" alt="Output of netguard"></a>
+<b><a href="https://github.com/devdatapl/netguard">netguard</a></b><br>
+Network intrusion detection engine that finds attacks in captured traffic.<br>
+<sub>C++20, pcap, libFuzzer</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/leakscan"><img src="assets/leakscan.png" alt="Output of leakscan"></a>
+<b><a href="https://github.com/devdatapl/leakscan">leakscan</a></b><br>
+Secret scanner for files, staged changes and the whole git history.<br>
+<sub>Rust, git, SARIF</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/satcheck"><img src="assets/satcheck.png" alt="Output of satcheck"></a>
+<b><a href="https://github.com/devdatapl/satcheck">satcheck</a></b><br>
+Verifies Bitcoin transactions and blocks, in agreement with the Bitcoin Core test vectors.<br>
+<sub>C++20, secp256k1, Taproot</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/detection-as-code"><img src="assets/detection-as-code.png" alt="Output of detection-as-code"></a>
+<b><a href="https://github.com/devdatapl/detection-as-code">detection-as-code</a></b><br>
+Detection rules with tests. One simulated attack must raise exactly the expected alerts.<br>
+<sub>Sigma, Go, DuckDB</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/workload-identity-zero-secrets"><img src="assets/workload-identity-zero-secrets.png" alt="Output of workload-identity-zero-secrets"></a>
+<b><a href="https://github.com/devdatapl/workload-identity-zero-secrets">workload-identity-zero-secrets</a></b><br>
+Cloud access for CI and Kubernetes without stored credentials.<br>
+<sub>Terraform, OIDC, Python</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/secure-gitops-platform"><img src="assets/secure-gitops-platform.png" alt="Output of secure-gitops-platform"></a>
+<b><a href="https://github.com/devdatapl/secure-gitops-platform">secure-gitops-platform</a></b><br>
+Kubernetes platform that only admits images signed by its own pipeline.<br>
+<sub>Argo CD, Kyverno, cosign</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/cloud-native-service-cicd"><img src="assets/cloud-native-service-cicd.png" alt="Output of cloud-native-service-cicd"></a>
+<b><a href="https://github.com/devdatapl/cloud-native-service-cicd">cloud-native-service-cicd</a></b><br>
+The way from source code to a scanned and signed image.<br>
+<sub>Python, Trivy, SBOM, cosign</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/gitops-kubernetes-platform"><img src="assets/gitops-kubernetes-platform.png" alt="Output of gitops-kubernetes-platform"></a>
+<b><a href="https://github.com/devdatapl/gitops-kubernetes-platform">gitops-kubernetes-platform</a></b><br>
+Kubernetes run from Git. Production changes only through a reviewed pull request.<br>
+<sub>Argo CD, Helm, Kyverno</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/preview-operator"><img src="assets/preview-operator.png" alt="Output of preview-operator"></a>
+<b><a href="https://github.com/devdatapl/preview-operator">preview-operator</a></b><br>
+Kubernetes operator that gives every pull request its own environment and cleans up after it.<br>
+<sub>Go, Kubernetes, envtest</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/observability-otel-stack"><img src="assets/observability-otel-stack.png" alt="Output of observability-otel-stack"></a>
+<b><a href="https://github.com/devdatapl/observability-otel-stack">observability-otel-stack</a></b><br>
+Traces, metrics and logs in one pipeline, with alert rules that have unit tests.<br>
+<sub>OpenTelemetry, Prometheus, Grafana</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/azure-terraform-platform"><img src="assets/azure-terraform-platform.png" alt="Output of azure-terraform-platform"></a>
+<b><a href="https://github.com/devdatapl/azure-terraform-platform">azure-terraform-platform</a></b><br>
+Kubernetes, registry and key vault on Azure. Unsafe production settings are rejected.<br>
+<sub>Terraform, AKS, Key Vault</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/ansible-linux-provisioning"><img src="assets/ansible-linux-provisioning.png" alt="Output of ansible-linux-provisioning"></a>
+<b><a href="https://github.com/devdatapl/ansible-linux-provisioning">ansible-linux-provisioning</a></b><br>
+Hardened Linux servers and k3s. A second run must change nothing.<br>
+<sub>Ansible, Molecule, k3s</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/aws-landing-zone"><img src="assets/aws-landing-zone.png" alt="Output of aws-landing-zone"></a>
+<b><a href="https://github.com/devdatapl/aws-landing-zone">aws-landing-zone</a></b><br>
+AWS setup for many accounts, with guardrails and a locked log archive.<br>
+<sub>Terraform, OPA, CloudTrail</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/devdatapl/devdatapl"><img src="assets/this-page.png" alt="Detail of the drawing with blocks on plates"></a>
+<b><a href="https://github.com/devdatapl/devdatapl">devdatapl</a></b><br>
+The drawing at the top of this page. The height of a block is the build time of a repository, measured every Monday.<br>
+<sub>Python, SVG, GitHub Actions</sub>
+</td>
+</tr>
+</table>
 
-### For people at work
+## Stack
 
-<details>
-<summary>Where in our documents does it say that? &nbsp;<sub>docintel</sub></summary>
+| | |
+|---|---|
+| Languages | Python, TypeScript, C++, SQL, Bash |
+| Data | PostgreSQL, pgvector, DuckDB, dbt, Dagster, Parquet, SQLAlchemy, Drizzle |
+| AI | OpenAI API, RAG, LlamaIndex, embeddings, structured outputs, LLM evaluation |
+| Backend and web | FastAPI, NestJS, Express, OpenAPI, React, Next.js, Tailwind CSS |
+| Platform | Docker, Kubernetes, Argo CD, Helm, Terraform, Ansible, GitHub Actions, AWS, Azure |
+| Observability and security | OpenTelemetry, Prometheus, Grafana, Trivy, cosign, Kyverno, workload identity |
 
-> Every answer in the chat names the document and the page it came from. If no passage fits the question, the model is not even asked. People only see their own documents. [Open docintel](https://github.com/devdatapl/docintel)
-
-</details>
-<details>
-<summary>Who changed this task, and what did it say before? &nbsp;<sub>orbit</sub></summary>
-
-> Each change is saved together with the person and the changed fields, in the same transaction as the change itself. The end-to-end tests run against a real PostgreSQL. [Open orbit](https://github.com/devdatapl/orbit)
-
-</details>
-<details>
-<summary>Is this invoice even correct? &nbsp;<sub>einvoice-lens</sub></summary>
-
-> It recalculates the lines, the VAT and the totals of a German e-invoice and shows the sum next to each mistake. The file never leaves the browser. [Open einvoice-lens](https://github.com/devdatapl/einvoice-lens)
-
-</details>
-<details>
-<summary>What if the AI reviewer comments on a line that does not exist? &nbsp;<sub>pr-sentinel</sub></summary>
-
-> The comment is dropped and counted. Every finding has to match a line that the pull request really adds. Twelve fixed security rules run next to it, without any model. [Open pr-sentinel](https://github.com/devdatapl/pr-sentinel)
-
-</details>
-<details>
-<summary>What if the attacker writes instructions for the AI? &nbsp;<sub>alert-triage-agent</sub></summary>
-
-> Web addresses and browser names in an alert come from the attacker, so the agent handles them as data. An incident that tries to talk to the AI cannot be closed automatically. The agent can only read, and a person approves every action. [Open alert-triage-agent](https://github.com/devdatapl/alert-triage-agent)
-
-</details>
-<details>
-<summary>Which team used up all the tokens? &nbsp;<sub>llmops-inference-gateway</sub></summary>
-
-> The gateway counts tokens and estimated cost per team and sets a limit per minute. If a model server fails, it tries again and then switches to another one. [Open llmops-inference-gateway](https://github.com/devdatapl/llmops-inference-gateway)
-
-</details>
-
-### In the data
-
-<details>
-<summary>What makes electricity expensive in Germany? &nbsp;<sub>energy-data-lakehouse</sub></summary>
-
-> The pipeline sets the price against the demand that wind and sun do not cover. Raw files are checked, modelled in dbt and compared with two simple guesses. The demo uses generated data, <code>make live</code> fetches the real figures. [Open energy-data-lakehouse](https://github.com/devdatapl/energy-data-lakehouse)
-
-</details>
-<details>
-<summary>What happens if you look at an A/B test every day? &nbsp;<sub>experiment-platform</sub></summary>
-
-> You find winners that do not exist. Where there is no difference at all, an ordinary t-test checked 20 times still reports one in 25% of cases. The sequential test used here stays at 1.5%. If users go missing on one side, the service refuses to answer. [Open experiment-platform](https://github.com/devdatapl/experiment-platform)
-
-</details>
-<details>
-<summary>Can an economy grow while its emissions fall? &nbsp;<sub>eu-decoupling-study</sub></summary>
-
-> In the EU it did. From 1990 to 2022 GDP grew by 95% and CO₂ fell by 18%, with imports counted. The report also says how uncertain these numbers are. [Open eu-decoupling-study](https://github.com/devdatapl/eu-decoupling-study)
-
-</details>
-<details>
-<summary>What is left after the power fails in the middle of a write? &nbsp;<sub>emberkv</sub></summary>
-
-> Everything that was confirmed. The tests simulate about 20,900 power failures, at every single disk operation, and no confirmed write was lost. [Open emberkv](https://github.com/devdatapl/emberkv)
-
-</details>
-
-### Against attackers
-
-<details>
-<summary>What does an attack look like on the wire? &nbsp;<sub>netguard</sub></summary>
-
-> Its demo capture hides seven attacks between ordinary packets, among them a port scan and Log4Shell. netguard finds all seven. The packet decoder is written by hand and fuzzed on every push. [Open netguard](https://github.com/devdatapl/netguard)
-
-</details>
-<details>
-<summary>The password was deleted. Is it gone? &nbsp;<sub>leakscan</sub></summary>
-
-> No, it is still in the git history. leakscan finds it there and names the commit that added it. The report never shows the secret itself. [Open leakscan](https://github.com/devdatapl/leakscan)
-
-</details>
-<details>
-<summary>Is this Bitcoin payment valid? &nbsp;<sub>satcheck</sub></summary>
-
-> Most programs ask a library. satcheck works it out itself, from the hash to the signature. It agrees with every Bitcoin Core test case it was given. [Open satcheck](https://github.com/devdatapl/satcheck)
-
-</details>
-<details>
-<summary>Would anyone notice the break-in? &nbsp;<sub>detection-as-code</sub></summary>
-
-> A simulated attack moves from a build server into the AWS account. It should raise 15 alerts, and it raises exactly those 15. [Open detection-as-code](https://github.com/devdatapl/detection-as-code)
-
-</details>
-<details>
-<summary>Why does this pipeline still have a password? &nbsp;<sub>workload-identity-zero-secrets</sub></summary>
-
-> It does not need one. Pipelines and pods on Azure get tokens that expire after about an hour. A small tool lists the accounts that still use old secrets and those nobody owns. [Open workload-identity-zero-secrets](https://github.com/devdatapl/workload-identity-zero-secrets)
-
-</details>
-<details>
-<summary>How do we know this container is ours? &nbsp;<sub>secure-gitops-platform</sub></summary>
-
-> By its signature. The pipeline signs every image, and the cluster policy only admits images that this pipeline has signed. [Open secure-gitops-platform](https://github.com/devdatapl/secure-gitops-platform)
-
-</details>
-
-### Underneath
-
-<details>
-<summary>What has to happen before code may ship? &nbsp;<sub>cloud-native-service-cicd</sub></summary>
-
-> The tests pass, no secret turns up in the history and the finished image is scanned. All of that comes before the upload. Then the image is signed and gets a list of its parts. [Open cloud-native-service-cicd](https://github.com/devdatapl/cloud-native-service-cicd)
-
-</details>
-<details>
-<summary>Who is allowed to change production? &nbsp;<sub>gitops-kubernetes-platform</sub></summary>
-
-> Nobody directly. A change goes through a reviewed pull request, and Argo CD brings the cluster in line with Git. The image that was tested in dev is, byte for byte, the one that runs in production. [Open gitops-kubernetes-platform](https://github.com/devdatapl/gitops-kubernetes-platform)
-
-</details>
-<details>
-<summary>Can I try this change before it is merged? &nbsp;<sub>preview-operator</sub></summary>
-
-> Yes. The operator gives every pull request its own sealed-off environment with a web address and deletes it when the time is up. [Open preview-operator](https://github.com/devdatapl/preview-operator)
-
-</details>
-<details>
-<summary>When should the phone ring at night? &nbsp;<sub>observability-otel-stack</sub></summary>
-
-> At 10% errors it has to, at 0.2% it must stay quiet. Both are unit tests, so nobody can break an alert by accident. [Open observability-otel-stack](https://github.com/devdatapl/observability-otel-stack)
-
-</details>
-<details>
-<summary>What if someone forgets a safety setting? &nbsp;<sub>azure-terraform-platform</sub></summary>
-
-> Then there is no production. Terraform refuses the plan if the cluster is open to the internet or the key vault could be wiped. [Open azure-terraform-platform](https://github.com/devdatapl/azure-terraform-platform)
-
-</details>
-<details>
-<summary>What happens if you run the setup twice? &nbsp;<sub>ansible-linux-provisioning</sub></summary>
-
-> The second time, nothing. The test does it on Debian and Ubuntu and fails if the second run changes anything. The setup also stops before it could lock you out. [Open ansible-linux-provisioning](https://github.com/devdatapl/ansible-linux-provisioning)
-
-</details>
-<details>
-<summary>How would you destroy the evidence in this cloud? &nbsp;<sub>aws-landing-zone</sub></summary>
-
-> With great difficulty. The logs of all accounts go to a separate archive and stay locked there for 400 days, and member accounts may not switch logging off. All rules are tested without an AWS account. [Open aws-landing-zone](https://github.com/devdatapl/aws-landing-zone)
-
-</details>
-
-## Follow one thing
-
-**A commit** wakes up GitHub Actions. The tests run, Trivy scans the Docker image and cosign signs it. Argo CD and Helm bring it to Kubernetes, where Kyverno turns away what is not signed. The clouds underneath, Azure and AWS, are written in Terraform, the Linux servers in Ansible. Workload identity takes the place of stored passwords.
-
-**A row of data** arrives as Parquet. dbt models and tests it in DuckDB while Dagster keeps the steps in order. In the web applications it lives in PostgreSQL, behind SQLAlchemy or Drizzle.
-
-**A question** becomes an embedding. pgvector looks for passages that LlamaIndex has cut from the documents, and a model, reached through the OpenAI API, writes a structured answer from them. That is RAG. Labelled test cases show how good the models are.
-
-**A click** lands in React or Next.js with Tailwind CSS. FastAPI, NestJS or Express answer it, documented in OpenAPI.
-
-**An error** leaves a trace in OpenTelemetry, a number in Prometheus and a curve in Grafana.
-
-Most of it is written in Python, TypeScript and SQL, with C++ where speed counts and Bash in between. Each repository explains why it is built the way it is.
+Every repository explains its design decisions and runs automated checks in GitHub Actions.
