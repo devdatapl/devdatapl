@@ -24,7 +24,7 @@ def test_cancelled_and_scheduled_runs_are_ignored():
 
 def test_every_repository_is_linked_in_the_readme():
     readme = (d.ROOT / "README.md").read_text()
-    assert [n for n in d.REPOSITORIES if f'href="https://github.com/{d.OWNER}/{n}"' not in readme] == []
+    assert [n for n in d.REPOSITORIES if f"(https://github.com/{d.OWNER}/{n})" not in readme] == []
     assert len(set(d.REPOSITORIES)) == len(d.REPOSITORIES)
 
 
